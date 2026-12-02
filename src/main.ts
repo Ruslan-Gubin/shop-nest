@@ -7,6 +7,7 @@ import { validationPipe } from "./lib/validationPipe";
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
+  app.setGlobalPrefix("api");
   app.enableCors();
 
   app.useStaticAssets(join(process.cwd(), "uploads"), {
