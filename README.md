@@ -14,7 +14,7 @@ JWT-guard глобальный; публичные роуты помечаютс
 
 ## Окружение
 
-- `NEO_DB_HOST`, `NEO_DB_PORT`, `NEO_DB_DATABASE`, `NEO_DB_USERNAME`, `NEO_DB_PASSWORD` — БД (в `start:dev` захардкожены localhost:5432 / postgres / 123456);
+- `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` — БД (в `start:dev` захардкожены localhost:5432 / postgres / 123456);
 - `JWT_SECRET`, `REFRESH_TOKEN_SECRET` — токены;
 - `PORT` — порт, иначе 4010.
 

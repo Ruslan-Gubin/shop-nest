@@ -76,13 +76,13 @@ const isDev = process.env.npm_lifecycle_event === "start:dev";
       useFactory: (configService: ConfigService) => ({
         type: "postgres",
         entities: [],
-        host: isDev ? "localhost" : configService.get<string>("NEO_DB_HOST"),
-        port: isDev ? 5432 : configService.get("NEO_DB_PORT"),
-        username: isDev ? "postgres" : configService.get<string>("NEO_DB_USERNAME"),
-        database: isDev ? "postgres" : configService.get<string>("NEO_DB_DATABASE"),
-        password: isDev ? "123456" : configService.get<string>("NEO_DB_PASSWORD"),
+        host: isDev ? "localhost" : configService.get<string>("DB_HOST"),
+        port: isDev ? 5432 : configService.get("DB_PORT"),
+        username: isDev ? "postgres" : configService.get<string>("DB_USERNAME"),
+        database: isDev ? "postgres" : configService.get<string>("DB_DATABASE"),
+        password: isDev ? "123456" : configService.get<string>("DB_PASSWORD"),
         autoLoadEntities: true,
-        synchronize: true, //remove production
+        synchronize: false, //production => false
         ssl: {
           rejectUnauthorized: false,
         },
