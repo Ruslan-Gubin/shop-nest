@@ -87,11 +87,11 @@ exports.AppModule = AppModule = __decorate([
                 useFactory: (configService) => ({
                     type: "postgres",
                     entities: [],
-                    host: isDev ? "localhost" : configService.get("DB_HOST"),
-                    port: isDev ? 5432 : configService.get("DB_PORT"),
-                    username: isDev ? "postgres" : configService.get("DB_USERNAME"),
-                    database: isDev ? "postgres" : configService.get("DB_DATABASE"),
-                    password: isDev ? "123456" : configService.get("DB_PASSWORD"),
+                    host: configService.get("DB_HOST"),
+                    port: configService.get("DB_PORT"),
+                    username: configService.get("DB_USERNAME"),
+                    database: configService.get("DB_DATABASE"),
+                    password: configService.get("DB_PASSWORD"),
                     autoLoadEntities: true,
                     synchronize: true,
                     ssl: {
