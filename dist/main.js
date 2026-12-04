@@ -9,7 +9,7 @@ async function bootstrap() {
     app.setGlobalPrefix("api");
     app.enableCors();
     app.useStaticAssets((0, path_1.join)(process.cwd(), "uploads"), {
-        prefix: "/uploads/",
+        prefix: "/api/uploads/",
     });
     app.useGlobalPipes(validationPipe_1.validationPipe);
     await app.listen(process.env.PORT ?? 4010, "127.0.0.1");

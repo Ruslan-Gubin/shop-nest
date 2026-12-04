@@ -11,7 +11,7 @@ async function bootstrap() {
   app.enableCors();
 
   app.useStaticAssets(join(process.cwd(), "uploads"), {
-    prefix: "/uploads/",
+    prefix: "/api/uploads/",
   });
 
   app.useGlobalPipes(validationPipe);
