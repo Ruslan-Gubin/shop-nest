@@ -1,0 +1,33 @@
+import type { DeleteResult, Repository } from "typeorm";
+import { User } from "./entities/user.entity";
+import type { CreateUserDto } from "./dto/create-user.dto";
+import { UpdateUserDto } from "./dto/update-user-dto";
+import type { UpdateProfileDto } from "./dto/update-profile.dto";
+import type { UpdatePasswordDto } from "./dto/update-password.dto";
+import { PhotoService } from "src/photo/photo.service";
+import { Photo } from "src/photo/entities/photo.entity";
+import { StorageService } from "src/storage/storage.service";
+export declare class UsersService {
+    private userRepository;
+    private readonly photoService;
+    private readonly storageService;
+    constructor(userRepository: Repository<User>, photoService: PhotoService, storageService: StorageService);
+    create(payload: CreateUserDto): Promise<User>;
+    getAllUsers(page: string, limit: string, name: string): Promise<User[]>;
+    getTotalCount(name: string): Promise<number>;
+    findById(id: number): Promise<User | null>;
+    findByEmail(email: string): Promise<User | null>;
+    findByPhone(phone: string): Promise<User | null>;
+    createPhoneUser(phone: string): Promise<User>;
+    update(id: number, updateUserDto: UpdateUserDto): Promise<import("typeorm").UpdateResult>;
+    updateProfile(id: number, payload: UpdateProfileDto): Promise<void>;
+    updatePassword(id: number, payload: UpdatePasswordDto): Promise<void>;
+    upsertAvatar(user_id: number, file: Express.Multer.File): Promise<Photo>;
+    removeAvatar(userId: number): Promise<void>;
+    private getAvatarPhoto;
+    private attachPhoto;
+    private attachPhotos;
+    private hash;
+    delete(id: number): Promise<DeleteResult>;
+    updateRefresh(id: number, refresh: string): Promise<import("typeorm").UpdateResult>;
+}

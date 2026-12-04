@@ -1,0 +1,40 @@
+import { ProductPrice } from "src/product-price/entities/product-price.entity";
+import { ProductStock } from "src/product-stock/entities/product-stock.entity";
+import { Photo } from "src/photo/entities/photo.entity";
+export declare class Product {
+    id: number;
+    name: string;
+    code: string;
+    brand_name: string;
+    category_id: number | null;
+    description: string;
+    country: string;
+    product_type: string;
+    equipment: string;
+    weight: number | null;
+    height: number | null;
+    length: number | null;
+    width: number | null;
+    purchase_price: number;
+    seo_title: string;
+    seo_description: string;
+    slug: string;
+    og_title: string;
+    og_description: string;
+    og_type: string;
+    keywords: string;
+    available: number;
+    accounting: boolean;
+    price_list: {
+        price: number;
+        minQuantity: number;
+    }[];
+    views: number;
+    rating: number;
+    review_count: number;
+    stocks: ProductStock[];
+    prices: ProductPrice[];
+    photos: Photo[];
+    created_at: Date;
+    updated_at: Date | null;
+}
