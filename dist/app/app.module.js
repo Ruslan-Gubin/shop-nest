@@ -93,7 +93,7 @@ exports.AppModule = AppModule = __decorate([
                     database: isDev ? "postgres" : configService.get("DB_DATABASE"),
                     password: isDev ? "123456" : configService.get("DB_PASSWORD"),
                     autoLoadEntities: true,
-                    synchronize: false,
+                    synchronize: true,
                     ssl: {
                         rejectUnauthorized: true,
                     },

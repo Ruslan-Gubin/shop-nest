@@ -82,7 +82,7 @@ const isDev = process.env.npm_lifecycle_event === "start:dev";
         database: isDev ? "postgres" : configService.get<string>("DB_DATABASE"),
         password: isDev ? "123456" : configService.get<string>("DB_PASSWORD"),
         autoLoadEntities: true,
-        synchronize: false, //production => false
+        synchronize: true, //production => false
         ssl: {
           rejectUnauthorized: true,
         },
