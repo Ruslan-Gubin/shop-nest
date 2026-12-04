@@ -84,7 +84,7 @@ const isDev = process.env.npm_lifecycle_event === "start:dev";
         autoLoadEntities: true,
         synchronize: false, //production => false
         ssl: {
-          rejectUnauthorized: false,
+          rejectUnauthorized: true,
         },
         extra: {
           ssl: false,
