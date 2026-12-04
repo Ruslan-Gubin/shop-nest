@@ -94,12 +94,6 @@ exports.AppModule = AppModule = __decorate([
                     password: configService.get("DB_PASSWORD"),
                     autoLoadEntities: true,
                     synchronize: true,
-                    ssl: {
-                        rejectUnauthorized: false,
-                    },
-                    extra: {
-                        ssl: false,
-                    },
                 }),
                 inject: [config_1.ConfigService],
             }),
