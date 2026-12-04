@@ -43,7 +43,6 @@ const receipt_module_1 = require("../receipt/receipt.module");
 const product_source_record_module_1 = require("../product-source-record/product-source-record.module");
 const photo_module_1 = require("../photo/photo.module");
 const sms_module_1 = require("../sms/sms.module");
-const isDev = process.env.npm_lifecycle_event === "start:dev";
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -93,7 +92,13 @@ exports.AppModule = AppModule = __decorate([
                     database: configService.get("DB_DATABASE"),
                     password: configService.get("DB_PASSWORD"),
                     autoLoadEntities: true,
-                    synchronize: false,
+                    synchronize: configService.get("SYNCHRONIZE"),
+                    ssl: {
+                        rejectUnauthorized: false,
+                    },
+                    extra: {
+                        ssl: false,
+                    },
                 }),
                 inject: [config_1.ConfigService],
             }),

@@ -35,8 +35,6 @@ import { ProductSourceRecordModule } from "src/product-source-record/product-sou
 import { PhotoModule } from "src/photo/photo.module";
 import { SmsModule } from "src/sms/sms.module";
 
-const isDev = process.env.npm_lifecycle_event === "start:dev";
-
 @Module({
   imports: [
     JwtModule.register({}),
@@ -76,25 +74,19 @@ const isDev = process.env.npm_lifecycle_event === "start:dev";
       useFactory: (configService: ConfigService) => ({
         type: "postgres",
         entities: [],
-        // host: isDev ? "localhost" : configService.get<string>("DB_HOST"),
-        // port: isDev ? 5432 : configService.get("DB_PORT"),
-        // username: isDev ? "postgres" : configService.get<string>("DB_USERNAME"),
-        // database: isDev ? "postgres" : configService.get<string>("DB_DATABASE"),
-        // password: isDev ? "123456" : configService.get<string>("DB_PASSWORD"),
-
         host: configService.get<string>("DB_HOST"),
-        port: configService.get("DB_PORT"),
+        port: configService.get<number>("DB_PORT"),
         username: configService.get<string>("DB_USERNAME"),
         database: configService.get<string>("DB_DATABASE"),
         password: configService.get<string>("DB_PASSWORD"),
         autoLoadEntities: true,
-        synchronize: false, //production => false
-        // ssl: {
-        //   rejectUnauthorized: false,
-        // },
-        // extra: {
-        //   ssl: false,
-        // },
+        synchronize: configService.get<boolean>("SYNCHRONIZE"),
+        ssl: {
+          rejectUnauthorized: false,
+        },
+        extra: {
+          ssl: false,
+        },
       }),
       inject: [ConfigService],
     }),
