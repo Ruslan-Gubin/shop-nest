@@ -95,7 +95,7 @@ exports.AppModule = AppModule = __decorate([
                     autoLoadEntities: true,
                     synchronize: true,
                     ssl: {
-                        rejectUnauthorized: true,
+                        rejectUnauthorized: false,
                     },
                     extra: {
                         ssl: false,
