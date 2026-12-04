@@ -32,7 +32,6 @@ let UsersController = class UsersController {
         this.usersService = usersService;
     }
     async create(payload) {
-        console.log("rerender");
         if (typeof payload.email === "string" && payload.email.length > 0) {
             const userEmail = await this.usersService.findByEmail(payload.email);
             if (userEmail) {
@@ -178,6 +177,8 @@ let UsersController = class UsersController {
 exports.UsersController = UsersController;
 __decorate([
     (0, common_1.Post)("create"),
+    (0, roles_decorator_1.Roles)("admin", "moderator"),
+    (0, common_1.UseGuards)(roles_guard_1.RolesGuard),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_user_dto_1.CreateUserDto]),

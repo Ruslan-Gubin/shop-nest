@@ -93,7 +93,7 @@ exports.AppModule = AppModule = __decorate([
                     database: configService.get("DB_DATABASE"),
                     password: configService.get("DB_PASSWORD"),
                     autoLoadEntities: true,
-                    synchronize: true,
+                    synchronize: false,
                 }),
                 inject: [config_1.ConfigService],
             }),

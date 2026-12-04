@@ -32,10 +32,9 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Post("create")
-  // @Roles("admin", "moderator")
-  // @UseGuards(RolesGuard)
+  @Roles("admin", "moderator")
+  @UseGuards(RolesGuard)
   async create(@Body() payload: CreateUserDto): Promise<ResponseData<User | null>> {
-    console.log("rerender");
     if (typeof payload.email === "string" && payload.email.length > 0) {
       const userEmail = await this.usersService.findByEmail(payload.email);
 
